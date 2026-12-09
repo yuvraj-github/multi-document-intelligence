@@ -22,15 +22,52 @@ Full-stack workbench for uploading, extracting, comparing, and analysing multipl
 
 ### Backend
 
+#### MySQL setup
+
+1. Install MySQL 8 or use a MySQL-compatible development service.
+2. Create the application database:
+
+```sql
+CREATE DATABASE document_intelligence
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+```
+
+3. Copy `backend/.env.example` to `backend/.env`.
+4. Update `DATABASE_URL` with the local MySQL username, password, host, port, and database name:
+
+```env
+DATABASE_URL="mysql://USERNAME:PASSWORD@localhost:3306/document_intelligence"
+PORT=5000
+ANTHROPIC_API_KEY="your-anthropic-api-key"
+```
+
+If MySQL is running with Docker instead, it can be started with:
+
+```powershell
+docker run --name document-intelligence-mysql `
+  -e MYSQL_ROOT_PASSWORD=rootpassword `
+  -e MYSQL_DATABASE=document_intelligence `
+  -p 3306:3306 `
+  -d mysql:8
+```
+
+For the Docker database, use a matching URL such as:
+
+```env
+DATABASE_URL="mysql://root:rootpassword@localhost:3306/document_intelligence"
+```
+
+Then install dependencies, apply the migration, and start the backend:
+
 ```powershell
 cd backend
 npm install
-copy .env.example .env
 npm exec prisma migrate deploy
 npm run dev
 ```
 
-Update `.env` with the MySQL URL and optional Anthropic key.
+`ANTHROPIC_API_KEY` is optional for mock/local demo mode. Configure it to enable real Claude analysis. Never commit `.env` or the API key.
 
 ### Frontend
 
