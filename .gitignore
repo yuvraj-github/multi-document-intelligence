@@ -7,3 +7,9 @@ backend/dist/
 .env
 backend/.env
 **/*.log
+.agents/
+.claude/
+.windsurf/
+backend/.agents/
+backend/.claude/
+backend/.windsurf/
