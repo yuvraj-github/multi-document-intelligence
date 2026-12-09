@@ -1,0 +1,5 @@
+Synthetic Employee Travel Policy
+
+Policy ID: HR-TRAVEL-001
+Employees must submit travel expenses within 30 days.
+Manager approval is required for travel expenses above 5000 INR.
